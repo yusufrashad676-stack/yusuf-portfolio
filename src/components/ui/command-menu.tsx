@@ -88,7 +88,7 @@ const CommandMenu = forwardRef<HTMLDivElement, CommandMenuProps>(
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={placeholder}
-              className="text-body text-text dark:text-surface placeholder:text-text-muted dark:placeholder:text-surface/40 flex-1 bg-transparent focus:outline-none"
+              className="text-body text-text dark:text-surface placeholder:text-text-muted dark:placeholder:text-surface/50 flex-1 bg-transparent focus:outline-none"
               autoFocus
             />
           </div>
@@ -115,7 +115,7 @@ const CommandMenu = forwardRef<HTMLDivElement, CommandMenuProps>(
                 >
                   <span>{item.label}</span>
                   {item.shortcut && (
-                    <kbd className="text-caption text-text-muted dark:text-surface/40">
+                    <kbd className="text-caption text-text-muted dark:text-surface/50">
                       {item.shortcut}
                     </kbd>
                   )}

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { SectionContainer } from "@/components/ui/section-container";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectFilter } from "@/components/projects/project-filter";
-import { projects, allTags, projectLevelLabels } from "@/constants/projects";
+import { projects, allTags, projectLevelLabels } from "@/content/projects";
 import type { ProjectTag } from "@/types";
 
 export default function ProjectsPage() {
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <SectionContainer className="pt-24 pb-8 md:pt-28 md:pb-12">
+      <SectionContainer className="pt-16 pb-6 md:pt-24 md:pb-10">
         <div className="mx-auto max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -35,7 +35,7 @@ export default function ProjectsPage() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="section-label"
           >
-            The Lab
+            Work
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
@@ -43,7 +43,7 @@ export default function ProjectsPage() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-h1 text-text dark:text-surface mt-6 leading-[var(--text-h1-line-height)] font-medium tracking-[var(--text-h1-letter-spacing)]"
           >
-            Engineering case studies
+            Case studies
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -51,8 +51,9 @@ export default function ProjectsPage() {
             transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="text-body-lg text-text-muted dark:text-surface/60 mt-4 leading-relaxed"
           >
-            Production systems I designed and built. Each case study covers the problem, engineering
-            decisions, architecture, and lessons learned.
+            Each case study follows how I actually work: observe the problem, think about the right
+            system, then build it. Digital Wave CRM is the current flagship; more are published as
+            their details are confirmed.
           </motion.p>
         </div>
 
@@ -66,7 +67,7 @@ export default function ProjectsPage() {
         </motion.div>
       </SectionContainer>
 
-      <SectionContainer className="pb-24 md:pb-32">
+      <SectionContainer className="pb-16 md:pb-24">
         <div className="mx-auto flex max-w-2xl flex-col gap-16">
           {([1, 2, 3] as const).map((level) => {
             const levelProjects = levels[level]!;
@@ -77,7 +78,7 @@ export default function ProjectsPage() {
                   <span className="text-caption bg-accent/10 text-accent rounded-md px-2 py-0.5 font-mono">
                     L{level}
                   </span>
-                  <span className="text-caption text-text-muted dark:text-surface/40 font-mono tracking-wider uppercase">
+                  <span className="text-caption text-text-muted dark:text-surface/50 font-mono tracking-wider uppercase">
                     {projectLevelLabels[level]}
                   </span>
                   <span className="bg-border dark:bg-border-dark h-px flex-1" />

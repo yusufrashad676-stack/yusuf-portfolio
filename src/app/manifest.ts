@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Yusuf — Software Engineer",
     short_name: "Yusuf",
-    description: "Software Engineer building intelligent systems.",
+    description: "Problem-first software engineer building practical software for real businesses.",
     start_url: "/",
     display: "standalone",
     background_color: "#F8F7F4",

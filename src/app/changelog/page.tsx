@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import { SectionContainer } from "@/components/ui/section-container";
-import { changelog } from "@/constants/changelog";
+import { changelog } from "@/content/changelog";
 
 export default function ChangelogPage() {
   return (
-    <SectionContainer className="pt-24 pb-24 md:pt-28 md:pb-32">
+    <SectionContainer className="pt-16 pb-20 md:pt-24 md:pb-24">
       <div className="mx-auto max-w-2xl">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -43,7 +43,7 @@ export default function ChangelogPage() {
             <div key={entry.version}>
               <div className="flex items-center gap-3">
                 <span className="text-small text-accent font-mono">{entry.version}</span>
-                <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
+                <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
                   {entry.date}
                 </span>
               </div>

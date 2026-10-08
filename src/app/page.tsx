@@ -1,8 +1,10 @@
 import { Hero } from "@/components/sections/hero";
 import { Identity } from "@/components/sections/identity";
-import { Principles } from "@/components/sections/principles";
+import { Skills } from "@/components/sections/skills";
+import { Experience } from "@/components/sections/experience";
+import { Education } from "@/components/sections/education";
+import { Values } from "@/components/sections/values";
 import { CurrentWork } from "@/components/sections/current-work";
-import { Dashboard } from "@/components/sections/dashboard";
 import { GridReveal } from "@/components/ui/grid-reveal";
 
 export default function Home() {
@@ -11,9 +13,11 @@ export default function Home() {
       <GridReveal />
       <Hero />
       <Identity />
-      <Principles />
+      <Values />
+      <Skills />
+      <Experience />
+      <Education />
       <CurrentWork />
-      <Dashboard />
     </>
   );
 }

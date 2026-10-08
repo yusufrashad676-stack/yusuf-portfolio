@@ -2,39 +2,22 @@
 
 import { motion } from "framer-motion";
 import { SectionContainer } from "@/components/ui/section-container";
-import { EMAIL } from "@/constants";
+import { EMAIL, CV } from "@/content/site";
+import { person } from "@/content/person";
+import { Download, Send } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-const openings = [
-  {
-    title: "Senior Engineering Roles",
-    description: "Staff+ positions where I can lead architecture and mentor engineers.",
-  },
-  {
-    title: "Product Engineering",
-    description: "Building systems that users depend on — from design through deployment.",
-  },
-  {
-    title: "AI Systems",
-    description: "Production AI applications, LLM pipelines, and intelligent automation.",
-  },
-  {
-    title: "Technical Consulting",
-    description: "Architecture reviews, technical strategy, and implementation planning.",
-  },
-  {
-    title: "Architecture Reviews",
-    description: "System design evaluation, performance analysis, and risk assessment.",
-  },
-  {
-    title: "Remote Collaboration",
-    description: "Distributed teams, async communication, and remote engineering culture.",
-  },
+const opportunities = [
+  "Full-time engineering roles",
+  "Internships and junior / early-career opportunities",
+  "Remote, hybrid, or on-site work",
+  "Startup environments",
+  "Selected freelance projects",
 ];
 
 export default function DeskPage() {
   return (
-    <SectionContainer className="pt-24 pb-24 md:pt-28 md:pb-32">
+    <SectionContainer className="pt-16 pb-20 md:pt-24 md:pb-24">
       <div className="mx-auto max-w-2xl">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -58,8 +41,7 @@ export default function DeskPage() {
           transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="text-body-lg text-text-muted dark:text-surface/60 mt-4 leading-relaxed"
         >
-          I am open to engineering roles, consulting engagements, and architecture collaborations.
-          If the work is meaningful and the team is exceptional, I am interested.
+          {person.availability}
         </motion.p>
 
         <motion.div
@@ -68,20 +50,35 @@ export default function DeskPage() {
           transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="mt-12 space-y-3"
         >
-          {openings.map((item) => (
+          {person.targetRoles.map((role) => (
             <div
-              key={item.title}
+              key={role}
               className="border-border/60 hover:border-accent/30 dark:border-border-dark/60 flex items-start justify-between gap-4 rounded-xl border p-5 transition-colors duration-300"
             >
-              <div>
-                <h2 className="text-h4 text-text dark:text-surface font-medium">{item.title}</h2>
-                <p className="text-body text-text-muted dark:text-surface/60 mt-1 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+              <p className="text-body text-text dark:text-surface leading-relaxed">{role}</p>
               <span className="bg-accent/10 mt-1 h-2 w-2 shrink-0 rounded-full" />
             </div>
           ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="border-border/60 dark:border-border-dark/60 mt-12 rounded-xl border p-6"
+        >
+          <h2 className="text-h4 text-text dark:text-surface font-medium">Ways to work</h2>
+          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            {opportunities.map((o) => (
+              <li
+                key={o}
+                className="text-body text-text-muted dark:text-surface/60 flex items-start gap-3 leading-relaxed"
+              >
+                <span className="bg-accent/70 mt-2 h-1 w-1 shrink-0 rounded-full" />
+                {o}
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
         <motion.div
@@ -91,10 +88,10 @@ export default function DeskPage() {
           className="border-border/60 dark:border-border-dark/60 mt-12 rounded-xl border p-6 text-center"
         >
           <p className="text-body text-text-muted dark:text-surface/60 leading-relaxed">
-            If any of these match what you are looking for, send me an email.
+            If any of this matches what you are looking for, send me an email.
           </p>
           <a
-            href={`mailto:${EMAIL}`}
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent("Let's work together")}`}
             className={cn(
               "mt-4 inline-flex h-11 items-center gap-2 rounded-lg px-6 text-sm font-medium",
               "bg-text text-surface dark:bg-surface dark:text-text",
@@ -102,11 +99,29 @@ export default function DeskPage() {
               "hover:bg-accent hover:text-text dark:hover:bg-accent dark:hover:text-text",
             )}
           >
+            <Send className="h-4 w-4" />
             Send an email
           </a>
-          <p className="text-caption text-text-muted dark:text-surface/40 mt-3 font-mono">
+          <p className="text-caption text-text-muted dark:text-surface/50 mt-3 font-mono">
             {EMAIL}
           </p>
+
+          {CV.path && (
+            <a
+              href={CV.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "border-border mt-4 inline-flex h-11 items-center gap-2 rounded-lg border px-6 text-sm font-medium",
+                "text-text/70 dark:text-surface/70",
+                "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "hover:border-accent/50 hover:text-accent",
+              )}
+            >
+              <Download className="h-4 w-4" />
+              Download my CV
+            </a>
+          )}
         </motion.div>
       </div>
     </SectionContainer>

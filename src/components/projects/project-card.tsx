@@ -61,13 +61,19 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
         <div className="border-border/50 dark:border-border-dark/50 mt-5 flex items-center justify-between border-t pt-4">
           <div className="flex items-center gap-3">
-            <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
-              {project.year}
-            </span>
-            <span className="text-text-muted dark:text-surface/30">·</span>
-            <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
-              {project.readingTime}
-            </span>
+            {project.year && (
+              <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
+                {project.year}
+              </span>
+            )}
+            {project.year && project.readingTime && (
+              <span className="text-text-muted dark:text-surface/50">·</span>
+            )}
+            {project.readingTime && (
+              <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
+                {project.readingTime}
+              </span>
+            )}
           </div>
           <span className="text-small text-accent font-mono transition-all duration-300 group-hover:translate-x-1">
             Read case study →

@@ -2,8 +2,9 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, X, Send, Bot, User } from "lucide-react";
+import { MessageSquare, X, Send, Bot, User, Mail } from "lucide-react";
 import { cn } from "@/utils/cn";
+import { EMAIL } from "@/content/site";
 
 type Message = {
   role: "user" | "assistant";
@@ -12,10 +13,11 @@ type Message = {
 
 const suggestions = [
   "Who is Yusuf?",
-  "Explain the Digital Wave CRM.",
-  "Why PostgreSQL?",
-  "What are you building now?",
-  "How do you approach architecture?",
+  "What has Yusuf built?",
+  "What is Digital Wave CRM?",
+  "What is he learning right now?",
+  "Where is he based?",
+  "Get in touch",
 ];
 
 export function AiAssistant() {
@@ -29,6 +31,7 @@ export function AiAssistant() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [available, setAvailable] = useState(true);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -36,9 +39,15 @@ export function AiAssistant() {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
+  }, [open]);
+
   const send = useCallback(
     async (text: string) => {
-      if (!text.trim() || loading) return;
+      if (!available || !text.trim() || loading) return;
 
       const userMsg: Message = { role: "user", content: text.trim() };
       const assistantMsg: Message = { role: "assistant", content: "" };
@@ -60,22 +69,17 @@ export function AiAssistant() {
           }),
         });
 
-        if (!res.ok) {
-          const err = await res.json();
-          setMessages((prev) => {
-            const updated = [...prev];
-            updated[updated.length - 1] = {
-              role: "assistant",
-              content: err.error || "The assistant is not available right now.",
-            };
-            return updated;
-          });
+        const contentType = res.headers.get("content-type") || "";
+
+        if (!res.ok || contentType.includes("application/json")) {
+          setMessages((prev) => prev.slice(0, -1));
+          setAvailable(false);
           return;
         }
 
         const reader = res.body?.getReader();
         if (!reader) {
-          setLoading(false);
+          setAvailable(false);
           return;
         }
 
@@ -99,19 +103,13 @@ export function AiAssistant() {
           });
         }
       } catch {
-        setMessages((prev) => {
-          const updated = [...prev];
-          updated[updated.length - 1] = {
-            role: "assistant",
-            content: "Sorry, I encountered an error. Please try again.",
-          };
-          return updated;
-        });
+        setMessages((prev) => prev.slice(0, -1));
+        setAvailable(false);
       } finally {
         setLoading(false);
       }
     },
-    [messages, loading],
+    [messages, loading, available],
   );
 
   const handleSubmit = useCallback(
@@ -127,7 +125,7 @@ export function AiAssistant() {
       <button
         onClick={() => setOpen(true)}
         className={cn(
-          "fixed right-6 bottom-6 z-40 flex h-12 w-12 items-center justify-center rounded-full",
+          "fixed right-4 bottom-4 z-40 flex h-10 w-10 items-center justify-center rounded-full sm:right-6 sm:bottom-6 sm:h-12 sm:w-12",
           "bg-text text-surface dark:bg-surface dark:text-text",
           "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
           "hover:bg-accent hover:text-text dark:hover:bg-accent dark:hover:text-text",
@@ -136,7 +134,7 @@ export function AiAssistant() {
         )}
         aria-label="Open AI assistant"
       >
-        <MessageSquare className="h-5 w-5" />
+        <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
 
       <AnimatePresence>
@@ -146,8 +144,10 @@ export function AiAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="dark:border-border-dark fixed right-6 bottom-6 z-40 flex h-[520px] w-[380px] flex-col overflow-hidden rounded-xl border shadow-xl sm:h-[560px]"
-            style={{ maxWidth: "calc(100vw - 48px)" }}
+            className="dark:border-border-dark fixed inset-x-4 bottom-4 z-40 flex h-[min(440px,calc(100dvh-72px))] flex-col overflow-hidden rounded-xl border shadow-xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[560px] sm:w-[380px]"
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI portfolio assistant"
           >
             <div className="bg-primary dark:bg-primary-dark dark:border-border-dark flex items-center justify-between border-b px-4 py-3">
               <div className="flex items-center gap-2">
@@ -158,6 +158,7 @@ export function AiAssistant() {
               </div>
               <button
                 onClick={() => setOpen(false)}
+                aria-label="Close AI assistant"
                 className="text-text-muted hover:text-text dark:hover:text-surface transition-colors"
               >
                 <X className="h-4 w-4" />
@@ -192,6 +193,24 @@ export function AiAssistant() {
                 </div>
               ))}
 
+              {!available && (
+                <div
+                  role="status"
+                  className="border-accent/20 bg-surface-elevated dark:bg-surface-elevated-dark mb-4 flex items-start gap-3 rounded-xl border p-4"
+                >
+                  <Bot className="text-accent mt-0.5 h-4 w-4 shrink-0" />
+                  <div className="space-y-1">
+                    <p className="text-small text-text dark:text-surface font-medium">
+                      The assistant is offline right now.
+                    </p>
+                    <p className="text-small text-text-muted dark:text-surface/60 leading-relaxed">
+                      This deployment is not wired up to answer questions live. Email me directly
+                      and I&apos;ll respond.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {loading && (
                 <div className="text-text-muted flex items-center gap-2 px-1">
                   <span className="bg-accent/60 h-1.5 w-1.5 animate-bounce rounded-full" />
@@ -206,13 +225,13 @@ export function AiAssistant() {
                 </div>
               )}
 
-              {messages.length === 1 && (
+              {available && messages.length === 1 && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {suggestions.map((s) => (
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="text-caption text-text-muted hover:text-text dark:hover:text-surface bg-surface-elevated dark:bg-surface-elevated-dark rounded-lg px-3 py-1.5 transition-colors"
+                      className="text-caption text-text-muted dark:text-surface/60 hover:text-text dark:hover:text-surface bg-surface-elevated dark:bg-surface-elevated-dark rounded-lg px-3 py-1.5 transition-colors"
                     >
                       {s}
                     </button>
@@ -223,32 +242,52 @@ export function AiAssistant() {
               <div ref={endRef} />
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="border-border/50 dark:border-border-dark/50 bg-primary dark:bg-primary-dark flex items-end gap-2 border-t p-3"
-            >
-              <textarea
-                ref={inputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    send(input);
-                  }
-                }}
-                placeholder="Ask about my work..."
-                rows={1}
-                className="text-small text-text dark:text-surface placeholder:text-text-muted/50 dark:border-border-dark flex-1 resize-none rounded-lg border bg-transparent px-3 py-2 outline-none"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || loading}
-                className="bg-accent text-text flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-opacity hover:opacity-80 disabled:opacity-30"
+            {available ? (
+              <form
+                onSubmit={handleSubmit}
+                className="border-border/50 dark:border-border-dark/50 bg-primary dark:bg-primary-dark flex items-end gap-2 border-t p-3"
               >
-                <Send className="h-4 w-4" />
-              </button>
-            </form>
+                <textarea
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      send(input);
+                    }
+                  }}
+                  placeholder="Ask about my work..."
+                  rows={1}
+                  className="text-small text-text dark:text-surface placeholder:text-text-muted/50 dark:placeholder:text-surface/50 dark:border-border-dark flex-1 resize-none rounded-lg border bg-transparent px-3 py-2 outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={!input.trim() || loading}
+                  className="bg-accent text-text flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-opacity hover:opacity-80 disabled:opacity-30"
+                >
+                  <Send className="h-4 w-4" />
+                </button>
+              </form>
+            ) : (
+              <div className="border-border/50 dark:border-border-dark/50 bg-primary dark:bg-primary-dark border-t p-3">
+                <a
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio question")}`}
+                  className={cn(
+                    "text-body flex h-11 w-full items-center justify-center gap-2 rounded-lg font-medium",
+                    "bg-text text-surface dark:bg-surface dark:text-text",
+                    "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    "hover:bg-accent hover:text-text dark:hover:bg-accent dark:hover:text-text",
+                  )}
+                >
+                  <Mail className="h-4 w-4" />
+                  Email {EMAIL}
+                </a>
+                <p className="text-caption text-text-muted dark:text-surface/50 mt-2 text-center font-mono">
+                  {EMAIL}
+                </p>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

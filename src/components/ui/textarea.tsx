@@ -27,7 +27,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             "text-body min-h-[120px] rounded-lg border bg-transparent px-3 py-2.5",
             "border-border dark:border-border-dark",
             "text-text dark:text-surface",
-            "placeholder:text-text-muted dark:placeholder:text-surface/40",
+            "placeholder:text-text-muted dark:placeholder:text-surface/50",
             "resize-y transition-all duration-200",
             "focus:border-accent focus:ring-accent/20 focus:ring-1 focus:outline-none",
             error && "border-red-500 focus:border-red-500 focus:ring-red-500/20",

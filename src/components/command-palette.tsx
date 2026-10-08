@@ -4,21 +4,32 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, FileText, BookOpen, Command, ChevronRight } from "lucide-react";
-import { projects } from "@/constants/projects";
-import { notebookEntries } from "@/constants/notebook";
+import { projects } from "@/content/projects";
+import { notebookEntries } from "@/content/notebook";
+import { publicPages } from "@/content/site";
 import { cn } from "@/utils/cn";
 
-const pages = [
-  { label: "Home", href: "/", icon: "home" },
-  { label: "The Lab", href: "/projects", icon: "lab" },
-  { label: "Notebook", href: "/notebook", icon: "notebook" },
-  { label: "Now", href: "/now", icon: "now" },
-  { label: "Uses", href: "/uses", icon: "uses" },
-  { label: "Open Desk", href: "/desk", icon: "desk" },
-  { label: "Roadmap", href: "/roadmap", icon: "roadmap" },
-  { label: "Build Log", href: "/build-log", icon: "build" },
-  { label: "Changelog", href: "/changelog", icon: "changelog" },
-];
+const pages = publicPages.map((page) => {
+  const icon =
+    page.href === "/"
+      ? "home"
+      : page.href === "/projects"
+        ? "lab"
+        : page.href === "/notebook"
+          ? "notebook"
+          : page.href === "/now"
+            ? "now"
+            : page.href === "/uses"
+              ? "uses"
+              : page.href === "/desk"
+                ? "desk"
+                : page.href === "/roadmap"
+                  ? "roadmap"
+                  : page.href === "/build-log"
+                    ? "build"
+                    : "changelog";
+  return { label: page.label, href: page.href, icon };
+});
 
 type Result = {
   label: string;
@@ -49,10 +60,6 @@ export function CommandPalette() {
         });
       }
       if (e.key === "Escape") setOpen(false);
-      if (e.key === "d" && e.metaKey && e.shiftKey) {
-        e.preventDefault();
-        setOpen(false);
-      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -129,6 +136,27 @@ export function CommandPalette() {
     [results, selectedIndex, navigate],
   );
 
+  const handleGlobalKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === "Tab") {
+      const panel = e.currentTarget;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button, input, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }, []);
+
   return (
     <AnimatePresence>
       {open && (
@@ -138,7 +166,11 @@ export function CommandPalette() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search pages, projects, and notes"
           onClick={() => setOpen(false)}
+          onKeyDown={handleGlobalKeyDown}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -12 }}
@@ -158,14 +190,14 @@ export function CommandPalette() {
                 placeholder="Search pages, projects, notes..."
                 className="text-body text-text dark:text-surface placeholder:text-text-muted/50 h-12 w-full bg-transparent outline-none"
               />
-              <kbd className="text-caption text-text-muted dark:text-surface/40 hidden shrink-0 rounded-md border px-1.5 py-0.5 font-mono sm:block">
+              <kbd className="text-caption text-text-muted dark:text-surface/50 hidden shrink-0 rounded-md border px-1.5 py-0.5 font-mono sm:block">
                 <Command className="inline h-3 w-3" />K
               </kbd>
             </div>
 
             <div ref={listRef} className="max-h-72 overflow-y-auto p-2">
               {query && results.length === 0 && (
-                <p className="text-caption text-text-muted dark:text-surface/40 px-3 py-6 text-center">
+                <p className="text-caption text-text-muted dark:text-surface/50 px-3 py-6 text-center">
                   No results found.
                 </p>
               )}
@@ -189,7 +221,7 @@ export function CommandPalette() {
                   <div className="flex-1 truncate">
                     <span className="text-small font-medium">{result.label}</span>
                   </div>
-                  <span className="text-caption text-text-muted dark:text-surface/30 shrink-0 font-mono">
+                  <span className="text-caption text-text-muted dark:text-surface/50 shrink-0 font-mono">
                     {result.type}
                   </span>
                   <ChevronRight className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -198,7 +230,7 @@ export function CommandPalette() {
 
               {!query && (
                 <div className="space-y-1">
-                  <p className="text-caption text-text-muted dark:text-surface/30 px-3 pt-2 pb-1 font-mono tracking-wider uppercase">
+                  <p className="text-caption text-text-muted dark:text-surface/50 px-3 pt-2 pb-1 font-mono tracking-wider uppercase">
                     Pages
                   </p>
                   {pages.map((page) => (
@@ -224,19 +256,19 @@ export function CommandPalette() {
                 <kbd className="text-caption bg-surface-elevated dark:bg-surface-elevated-dark rounded px-1.5 py-0.5 font-mono">
                   ↓
                 </kbd>
-                <span className="text-caption text-text-muted dark:text-surface/40">navigate</span>
+                <span className="text-caption text-text-muted dark:text-surface/50">navigate</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <kbd className="text-caption bg-surface-elevated dark:bg-surface-elevated-dark rounded px-1.5 py-0.5 font-mono">
                   ↵
                 </kbd>
-                <span className="text-caption text-text-muted dark:text-surface/40">open</span>
+                <span className="text-caption text-text-muted dark:text-surface/50">open</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <kbd className="text-caption bg-surface-elevated dark:bg-surface-elevated-dark rounded px-1.5 py-0.5 font-mono">
                   esc
                 </kbd>
-                <span className="text-caption text-text-muted dark:text-surface/40">close</span>
+                <span className="text-caption text-text-muted dark:text-surface/50">close</span>
               </div>
             </div>
           </motion.div>

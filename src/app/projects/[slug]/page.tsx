@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { projects } from "@/constants/projects";
+import { projects } from "@/content/projects";
 import { CaseStudyContent } from "./case-study-content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -8,6 +8,8 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

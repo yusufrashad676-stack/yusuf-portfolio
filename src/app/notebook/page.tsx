@@ -1,14 +1,19 @@
 "use client";
 
+import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { SectionContainer } from "@/components/ui/section-container";
-import { notebookEntries } from "@/constants/notebook";
+import { notebookEntries } from "@/content/notebook";
 
 export default function NotebookPage() {
+  if (notebookEntries.length === 0) {
+    notFound();
+  }
+
   return (
     <>
-      <SectionContainer className="pt-24 pb-8 md:pt-28 md:pb-12">
+      <SectionContainer className="pt-16 pb-6 md:pt-24 md:pb-10">
         <div className="mx-auto max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -38,7 +43,7 @@ export default function NotebookPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="pb-24 md:pb-32">
+      <SectionContainer className="pb-16 md:pb-24">
         <div className="mx-auto flex max-w-2xl flex-col gap-8">
           {notebookEntries.map((entry, i) => (
             <motion.div
@@ -52,11 +57,11 @@ export default function NotebookPage() {
                 className="border-border/60 hover:border-accent/30 dark:border-border-dark/60 bg-surface dark:bg-surface-dark group block rounded-xl border p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
+                  <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
                     {entry.date}
                   </span>
-                  <span className="text-text-muted dark:text-surface/30">·</span>
-                  <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
+                  <span className="text-text-muted dark:text-surface/50">·</span>
+                  <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
                     {entry.readingTime}
                   </span>
                 </div>

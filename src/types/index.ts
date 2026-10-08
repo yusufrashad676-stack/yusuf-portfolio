@@ -62,22 +62,23 @@ export type Project = {
   level: ProjectLevel;
   tags: ProjectTag[];
   summary: string;
-  readingTime: string;
-  status: string;
-  year: string;
-  role: string;
-  tech: string[];
+  readingTime?: string;
+  status?: string;
+  year?: string;
+  role?: string;
+  tech?: string[];
   links: { live?: string; source?: string; caseStudy: string };
-  executiveSummary: string[];
-  problem: string[];
-  research: string[];
-  engineeringDecisions: { decision: string; rationale: string; alternatives?: string[] }[];
-  architecture: ArchitectureLayer[];
-  timeline: { milestone: string; date: string; description: string }[];
-  challenges: { title: string; body: string }[];
-  results: string[];
-  hindsight: string[];
-  lessons: string[];
+  features?: string[];
+  executiveSummary?: string[];
+  problem?: string[];
+  research?: string[];
+  engineeringDecisions?: { decision: string; rationale: string; alternatives?: string[] }[];
+  architecture?: ArchitectureLayer[];
+  timeline?: { milestone: string; date: string; description: string }[];
+  challenges?: { title: string; body: string }[];
+  results?: string[];
+  hindsight?: string[];
+  lessons?: string[];
   constraints?: {
     budget?: string;
     timeline?: string;
@@ -130,4 +131,43 @@ export type ChangelogEntry = {
   date: string;
   summary: string;
   highlights: string[];
+};
+
+export type SkillTier = "professional" | "projects" | "learning";
+
+export type EducationItem = {
+  institution: string;
+  program: string;
+  status: string;
+  expectedGraduation: string;
+};
+
+export type ExperienceItem = {
+  organization: string;
+  role: string;
+  status: string;
+  summary: string;
+  highlights: string[];
+};
+
+export type Person = {
+  name: string;
+  professionalTitle: string;
+  location: string;
+  availability: string;
+  tagline: string;
+  positioning: string;
+  about: string[];
+  targetRoles: string[];
+  values: string[];
+  howHeThinks: string[];
+  motivates: string[];
+  enjoys: string[];
+  workingStyle: string[];
+  learning: string[];
+  futureDirection: string;
+  outsideCode: string;
+  experience: ExperienceItem[];
+  education: EducationItem;
+  currentWork: ExperienceItem;
 };

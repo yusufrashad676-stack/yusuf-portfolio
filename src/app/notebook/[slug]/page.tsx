@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { notebookEntries } from "@/constants/notebook";
+import { notebookEntries } from "@/content/notebook";
 import { NotebookContent } from "./notebook-content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -8,6 +8,8 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return notebookEntries.map((e) => ({ slug: e.slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

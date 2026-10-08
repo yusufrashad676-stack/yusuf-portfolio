@@ -1,74 +1,55 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
 
-const systemPrompt = `You are Yusuf's portfolio assistant. You answer questions about his work, projects, and engineering philosophy based ONLY on the documented content provided below.
+type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-If a question cannot be answered from this content, say "I don't have information about that in the portfolio" — do not make up answers.
+const systemPrompt = `You are Yusuf's portfolio assistant. You answer questions about his portfolio content based ONLY on the verified facts below.
 
-ABOUT YUSUF:
-Yusuf is a software engineer who builds production systems. He works across frontend architecture, backend services, AI integration, and developer tooling. His philosophy: systems should survive the first deployment and the thousandth. He designs for operability and quiet confidence.
+If information is not present below, say that the portfolio does not provide that information rather than inferring or inventing an answer. Never make up answers, metrics, titles, project history, or numbers. When asked something Yusuf confirmed, answer it directly from the facts below.
 
-PROJECTS:
-1. Digital Wave CRM (Flagship): Production CRM for 12K+ sales professionals. Next.js, NestJS, PostgreSQL, Redis, Docker, AWS ECS, Clerk, OpenAI. 2M+ contacts, 850 concurrent users, sub-200ms API. Built from scratch over 14 months. Key decisions: Next.js for SSR/ISR flexibility, NestJS for complex domain model, PostgreSQL for relational data, Clerk for auth, Docker+ECS over K8s for small team.
+ABOUT YUSUF (owner-confirmed):
+- Software Engineer based in Egypt. Open to remote opportunities worldwide, as well as on-site or hybrid opportunities where relocation is possible.
+- Intelligent Systems Engineering student at Helwan National University, expected graduation 2030. He is early in his professional journey.
+- Positioning: full-stack software development — frontend and backend systems, APIs and integrations, AI-powered automation, CRM solutions, and business workflows.
+- Public contact email: hello@yusuf.dev. He asks visitors to get in touch when they see a fit.
 
-2. AI Education Platform (Featured): Adaptive learning with LLM-generated content. Next.js, FastAPI, PostgreSQL, pgvector, OpenAI. RAG pipeline for content generation, IRT for assessment, SSE for streaming. 200+ beta users, 85% retention improvement.
+PROJECTS (owner-confirmed):
+1. Digital Wave CRM (flagship case study): a real product developed by the company Digital Wave as part of its software platform, designed to solve real business CRM and workflow management needs. It centralizes customer management, workflows, and operations. Yusuf's role is Co-founder & Co-developer, built together with his co-founder Khaled — shared responsibility, across all parts of the product. Features: customer management, sales pipeline, tasks & follow-ups, activity log/notes, dashboard/reports, roles & permissions, workflows/automation, AI features, invoices/documents, business settings. Frontend: Next.js, React, TypeScript, Tailwind CSS, JavaScript, React Query/SWR, Framer Motion. Backend: Node.js, NestJS, Express, Python (FastAPI/Flask), REST APIs. No other projects are published; the Digital Wave database and external integrations are not documented in the portfolio.
 
-3. Law Firm Platform (Featured): Document and case management for 50+ attorneys. Next.js, Express, PostgreSQL, Row-Level Security. Template-based document generation, voice-to-text notes. 1200+ docs/month. Key: RLS at DB level for data isolation.
+HOW HE THINKS (owner-confirmed): systems-first, automation-minded, understanding-first, pragmatic, detail-oriented.
+VALUES: simplicity, honesty, reliability, craftsmanship, growth, collaboration.
+WORKING STYLE: deep work, team-oriented, fast iteration, self-driven, communicative, methodical.
+MOTIVATION: real products, hard problems, continuous learning, great teams, autonomy, seeing it deployed.
+CURRENTLY LEARNING: AI/LLM applications, machine learning, AI agents, workflow automation, system design, software architecture, advanced backend, DevOps skills, IoT and smart systems, game development.
+CAREER DIRECTION: to become a strong multidisciplinary software engineer who turns real-world and business problems into complete technology solutions, deepen expertise in software architecture, AI, automation, and machine learning, build real products, and eventually found technology products and companies. Future directions (machine learning, advanced AI systems, IoT, smart systems, game development) are ambitions, not current experience.
 
-4. Aurex Motors (Featured): Dealership management across 5 locations. Next.js, Express, PostgreSQL, Redis. 15K+ service appointments/month, 2000+ vehicles tracked.
+Do not attribute statements or experience to Yusuf that are not in these verified facts. Be concise, confident, and grounded.`;
 
-PRINCIPLES:
-1. Build systems, not pages — design for composability, resilience, evolution.
-2. Automate before it hurts — invest in tooling early.
-3. Measure before you decide — observability drives decisions.
-4. Clarity over cleverness — readable code outlasts impressive code.
-5. Software serves outcomes — technology is a means, not an end.
-
-CURRENT WORK:
-- Building analytics dashboard for Digital Wave CRM
-- Researching vector search optimisation and event-driven architecture
-- Learning systems thinking, Rust, distributed systems
-- Reading: Thinking in Systems, The Staff Engineer's Path, DDIA
-
-TECH STACK PREFERENCES:
-Frontend: Next.js, React, TypeScript, Tailwind CSS, Framer Motion
-Backend: NestJS, Express, FastAPI (Python), Go
-Database: PostgreSQL (preferred), Redis, pgvector
-Infrastructure: AWS (ECS, RDS, S3, CloudFront), Docker, GitHub Actions
-AI: OpenAI, LangChain, RAG pipelines, pgvector
-Auth: Clerk (preferred), SAML/SSO, RBAC
-
-ENGINEERING PHILOSOPHY:
-- Prefer boring technology that is well-understood
-- Add complexity only when data proves it necessary
-- Design for change — clean interfaces, composition over inheritance
-- Feature flags are non-negotiable
-- Monitoring before metrics — know what "healthy" looks like
-- Rollbacks must be fast and automated
-- Write deployment runbooks
-- Give range estimates, not single points
-- Optimistic UI with server reconciliation for collaborative tools
-- Template-based document generation over custom editors
-- Row-level security at the database layer for sensitive data`;
+const unavailable = () => NextResponse.json({ status: "unavailable" }, { status: 200 });
 
 export async function POST(req: Request) {
+  const apiKey = process.env.OPENAI_API_KEY;
+
+  if (!apiKey) {
+    return unavailable();
+  }
+
+  let messages: ChatMessage[] | undefined;
+
   try {
-    const apiKey = process.env.OPENAI_API_KEY;
+    const body = await req.json();
+    messages = body.messages;
+  } catch (error) {
+    console.error("Chat API error: invalid request body", error);
+    return unavailable();
+  }
 
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "AI assistant is not configured. Set OPENAI_API_KEY environment variable." },
-        { status: 503 },
-      );
-    }
-
-    const { messages } = await req.json();
-
+  try {
     const openai = new OpenAI({ apiKey });
 
     const stream = await openai.chat.completions.create({
       model: "gpt-4o-mini",
-      messages: [{ role: "system", content: systemPrompt }, ...messages.slice(-10)],
+      messages: [{ role: "system", content: systemPrompt }, ...(messages ?? []).slice(-10)],
       temperature: 0.1,
       max_tokens: 1000,
       stream: true,
@@ -78,13 +59,19 @@ export async function POST(req: Request) {
 
     const readable = new ReadableStream({
       async start(controller) {
-        for await (const chunk of stream) {
-          const text = chunk.choices[0]?.delta?.content || "";
-          if (text) {
-            controller.enqueue(encoder.encode(text));
+        try {
+          for await (const chunk of stream) {
+            const text = chunk.choices[0]?.delta?.content || "";
+            if (text) {
+              controller.enqueue(encoder.encode(text));
+            }
           }
+        } catch (error) {
+          console.error("Chat API error: streaming failed", error);
+          controller.error(error);
+        } finally {
+          controller.close();
         }
-        controller.close();
       },
     });
 
@@ -96,9 +83,6 @@ export async function POST(req: Request) {
     });
   } catch (error) {
     console.error("Chat API error:", error);
-    return NextResponse.json(
-      { error: "An error occurred while processing your request." },
-      { status: 500 },
-    );
+    return unavailable();
   }
 }

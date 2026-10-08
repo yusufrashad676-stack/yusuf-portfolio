@@ -7,7 +7,7 @@
   --color-primary-dark: #08111f;
   --color-secondary-dark: #101c2d;
   --color-text: #1a1a1a;
-  --color-text-muted: #6b7280;
+  --color-text-muted: #656b78;
   --color-accent: #c8a96a;
   --color-accent-hover: #b8994a;
   --color-surface: #ffffff;
@@ -51,15 +51,19 @@
   --text-display-line-height: 1;
   --text-display-letter-spacing: -0.04em;
 
-  --text-h1: 3.25rem;
+  --text-hero: clamp(2.5rem, 1.3rem + 3.6vw, 4.75rem);
+  --text-hero-line-height: 1.06;
+  --text-hero-letter-spacing: -0.035em;
+
+  --text-h1: clamp(2rem, 1.25rem + 2.8vw, 3.25rem);
   --text-h1-line-height: 1.08;
   --text-h1-letter-spacing: -0.03em;
 
-  --text-h2: 2.25rem;
+  --text-h2: clamp(1.5rem, 1.125rem + 1.6vw, 2.25rem);
   --text-h2-line-height: 1.15;
   --text-h2-letter-spacing: -0.025em;
 
-  --text-h3: 1.625rem;
+  --text-h3: clamp(1.375rem, 1.125rem + 1vw, 1.625rem);
   --text-h3-line-height: 1.2;
   --text-h3-letter-spacing: -0.02em;
 
@@ -124,12 +128,20 @@
   background-size: 32px 32px;
 }
 
+:root {
+  --accent-ink: #80652d;
+}
+
+.dark {
+  --accent-ink: #c8a96a;
+}
+
 @layer base {
   .section-label {
     font-family: var(--font-mono);
     font-size: var(--text-caption);
     letter-spacing: 0.15em;
-    color: var(--color-accent);
+    color: var(--accent-ink);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -140,9 +152,31 @@
     display: block;
     width: 16px;
     height: 1px;
-    background-color: var(--color-accent);
+    background-color: var(--accent-ink);
     opacity: 0.5;
     flex-shrink: 0;
+  }
+
+  .section-label[data-index]::before {
+    content: attr(data-index);
+    width: auto;
+    font-feature-settings: "tnum";
+    letter-spacing: 0.12em;
+  }
+
+  .section-label[data-index]::after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 1px;
+    background-color: var(--accent-ink);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
@@ -189,6 +223,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -232,9 +267,8 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
 img,
@@ -243,7 +277,16 @@ video {
   height: auto;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer utilities {
+  .text-accent {
+    color: var(--accent-ink);
+  }
+
+  .hover\:text-accent:hover {
+    color: var(--accent-ink);
+  }
+
+  .text-accent\/70 {
+    color: color-mix(in srgb, var(--accent-ink) 70%, transparent);
+  }
 }

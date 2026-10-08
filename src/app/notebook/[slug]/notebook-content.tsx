@@ -13,7 +13,7 @@ export function NotebookContent({ entry }: Props) {
   return (
     <>
       <ReadingProgress />
-      <SectionContainer className="pt-20 pb-24 md:pt-24 md:pb-32">
+      <SectionContainer className="pt-16 pb-16 md:pt-24 md:pb-24">
         <div className="mx-auto max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -35,11 +35,11 @@ export function NotebookContent({ entry }: Props) {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex items-center gap-3">
-              <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
+              <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
                 {entry.date}
               </span>
-              <span className="text-text-muted dark:text-surface/30">·</span>
-              <span className="text-caption text-text-muted dark:text-surface/40 font-mono">
+              <span className="text-text-muted dark:text-surface/50">·</span>
+              <span className="text-caption text-text-muted dark:text-surface/50 font-mono">
                 {entry.readingTime}
               </span>
             </div>

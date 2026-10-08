@@ -8,7 +8,7 @@ export function ArchitectureDiagram({ layers }: ArchitectureDiagramProps) {
   return (
     <div className="border-border/60 dark:border-border-dark/60 bg-surface dark:bg-surface-dark overflow-hidden rounded-xl border">
       <div className="border-border/50 dark:border-border-dark/50 border-b px-6 py-3">
-        <span className="text-caption text-text-muted dark:text-surface/40 font-mono tracking-wider uppercase">
+        <span className="text-caption text-text-muted dark:text-surface/50 font-mono tracking-wider uppercase">
           System Architecture
         </span>
       </div>

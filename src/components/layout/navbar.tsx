@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { cn } from "@/utils/cn";
-import { siteConfig } from "@/constants";
+import { siteConfig, EMAIL } from "@/content/site";
 import { IconButton } from "@/components/ui/icon-button";
 import { Divider } from "@/components/ui/divider";
 
@@ -64,9 +64,18 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className="text-small text-text-muted dark:text-surface/50 hover:text-text dark:hover:text-surface font-medium transition-colors duration-200"
+                  className="group text-small text-text-muted hover:text-text dark:text-surface/50 dark:hover:text-surface font-medium transition-colors duration-200"
                 >
-                  {item.label}
+                  <span className="relative">
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "bg-accent absolute inset-x-0 -bottom-1.5 h-px origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                      )}
+                    />
+                  </span>
                 </Link>
               );
             })}
@@ -117,7 +126,7 @@ export function Navbar() {
             ))}
             <Divider className="my-4" />
             <a
-              href="mailto:hello@yusuf.dev"
+              href={`mailto:${EMAIL}`}
               onClick={closeMobile}
               className="text-body bg-text text-surface hover:bg-accent hover:text-text dark:bg-surface dark:text-text dark:hover:bg-accent inline-flex h-11 items-center justify-center rounded-lg px-6 font-medium transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
             >

@@ -3,9 +3,9 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Cpu, Activity, Clock, GitBranch, HardDrive } from "lucide-react";
-import { siteConfig } from "@/constants";
-import { projects } from "@/constants/projects";
-import { notebookEntries } from "@/constants/notebook";
+import { siteConfig } from "@/content/site";
+import { projects } from "@/content/projects";
+import { notebookEntries } from "@/content/notebook";
 
 const shortcut = { key: "d", meta: true, shift: true };
 
@@ -62,7 +62,7 @@ export function DevMode() {
                   <div className="border-border/60 dark:border-border-dark/60 bg-surface/50 dark:bg-surface-dark/50 space-y-2 rounded-xl border p-5 font-mono text-sm">
                     {[
                       ["Site", siteConfig.name],
-                      ["Version", "v1.0"],
+                      ["Version", "v4.3"],
                       ["Framework", "Next.js 16.2.12"],
                       ["Runtime", "Node.js (Turbopack)"],
                       ["Rendering", "Static Generation (SSG)"],
@@ -85,14 +85,10 @@ export function DevMode() {
                   </h2>
                   <div className="border-border/60 dark:border-border-dark/60 bg-surface/50 dark:bg-surface-dark/50 space-y-2 rounded-xl border p-5 font-mono text-sm">
                     {[
-                      ["Total Projects", String(projects.length)],
-                      ["Flagship (L1)", String(projects.filter((p) => p.level === 1).length)],
-                      ["Featured (L2)", String(projects.filter((p) => p.level === 2).length)],
-                      ["Archive (L3)", String(projects.filter((p) => p.level === 3).length)],
+                      ["Public Projects", String(projects.length)],
                       ["Notebook Entries", String(notebookEntries.length)],
-                      ["Total Pages", "9"],
-                      ["Build Time", "< 3s"],
-                      ["Bundle Size", "Optimized"],
+                      ["Total Routes", "11"],
+                      ["Content Source", "src/content (source of truth)"],
                     ].map(([k, v]) => (
                       <div key={k} className="flex items-center justify-between">
                         <span className="text-text-muted dark:text-surface/50">{k}</span>
@@ -109,7 +105,7 @@ export function DevMode() {
                   </h2>
                   <div className="border-border/60 dark:border-border-dark/60 bg-surface/50 dark:bg-surface-dark/50 space-y-2 rounded-xl border p-5 font-mono text-sm">
                     {[
-                      ["Commit", "193526a"],
+                      ["Commit", "ca29206"],
                       ["Branch", "main"],
                       ["Deployment", "Vercel (Production)"],
                       ["Built", new Date().toISOString().split("T")[0]],
@@ -145,7 +141,7 @@ export function DevMode() {
                 </section>
               </div>
 
-              <p className="text-caption text-text-muted dark:text-surface/30 mt-8 text-center font-mono">
+              <p className="text-caption text-text-muted dark:text-surface/50 mt-8 text-center font-mono">
                 Press{" "}
                 <kbd className="bg-surface-elevated dark:bg-surface-elevated-dark rounded px-1.5 py-0.5">
                   ⌘⇧D

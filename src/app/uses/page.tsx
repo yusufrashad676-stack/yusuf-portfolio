@@ -1,20 +1,17 @@
 "use client";
 
+import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
 import { SectionContainer } from "@/components/ui/section-container";
-import { uses } from "@/constants/uses";
+import { uses } from "@/content/uses";
 
 export default function UsesPage() {
-  const sections = [
-    { key: "hardware", label: "Hardware" },
-    { key: "software", label: "Software" },
-    { key: "editor", label: "Editor" },
-    { key: "workflow", label: "Workflow" },
-    { key: "ai", label: "AI Tools" },
-  ] as const;
+  if (uses.length === 0) {
+    notFound();
+  }
 
   return (
-    <SectionContainer className="pt-24 pb-24 md:pt-28 md:pb-32">
+    <SectionContainer className="pt-16 pb-20 md:pt-24 md:pb-24">
       <div className="mx-auto max-w-2xl">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -47,19 +44,19 @@ export default function UsesPage() {
           transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="mt-12 space-y-10"
         >
-          {sections.map(({ key, label }) => (
+          {uses.map(({ key, label, items }) => (
             <section key={key}>
               <h2 className="text-h3 text-text dark:text-surface font-medium">{label}</h2>
               <div className="mt-4 space-y-3">
-                {uses[key].items.map((item) => (
+                {items.map((item) => (
                   <div
                     key={item.name}
-                    className="border-border/60 dark:border-border-dark/60 flex items-start justify-between gap-4 rounded-lg border p-4"
+                    className="border-border/60 dark:border-border-dark/60 flex flex-col items-start justify-between gap-1 rounded-xl border p-6 md:flex-row md:items-center md:gap-4"
                   >
                     <span className="text-body text-text dark:text-surface font-medium">
                       {item.name}
                     </span>
-                    <span className="text-small text-text-muted dark:text-surface/50 shrink-0 text-right">
+                    <span className="text-small text-text-muted dark:text-surface/50 md:text-right">
                       {item.detail}
                     </span>
                   </div>

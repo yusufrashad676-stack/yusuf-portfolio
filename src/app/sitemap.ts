@@ -1,15 +1,14 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/constants";
-import { projects } from "@/constants/projects";
-import { notebookEntries } from "@/constants/notebook";
+import { siteConfig } from "@/content/site";
+import { projects } from "@/content/projects";
+import { notebookEntries } from "@/content/notebook";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { url: siteConfig.url, priority: 1 },
     { url: `${siteConfig.url}/projects`, priority: 0.9 },
-    { url: `${siteConfig.url}/notebook`, priority: 0.8 },
+    ...(notebookEntries.length > 0 ? [{ url: `${siteConfig.url}/notebook`, priority: 0.8 }] : []),
     { url: `${siteConfig.url}/now`, priority: 0.7 },
-    { url: `${siteConfig.url}/uses`, priority: 0.6 },
     { url: `${siteConfig.url}/desk`, priority: 0.7 },
     { url: `${siteConfig.url}/roadmap`, priority: 0.5 },
     { url: `${siteConfig.url}/build-log`, priority: 0.5 },

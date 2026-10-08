@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionContainer } from "@/components/ui/section-container";
-import { roadmap } from "@/constants/roadmap";
+import { roadmap } from "@/content/roadmap";
 import { cn } from "@/utils/cn";
 
 const statusConfig = {
@@ -13,7 +13,7 @@ const statusConfig = {
 
 export default function RoadmapPage() {
   return (
-    <SectionContainer className="pt-24 pb-24 md:pt-28 md:pb-32">
+    <SectionContainer className="pt-16 pb-20 md:pt-24 md:pb-24">
       <div className="mx-auto max-w-2xl">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
